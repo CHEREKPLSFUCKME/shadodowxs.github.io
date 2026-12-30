@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadow</title>
+<style>
+  :root { --bg:#07080b; --panel:#0f1218; --panel2:#151922; --line:#1f2530; --text:#e6e8ee; --dim:#7a8494; --accent:#d8a24a; --ok:#4caf7d; --err:#d95757; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body { background:var(--bg); color:var(--text); font-family:'Segoe UI',Tahoma,sans-serif; min-height:100vh; display:flex; justify-content:center; padding:1.4rem 1rem 2rem; }
+  .wrap { width:100%; max-width:560px; display:flex; flex-direction:column; gap:1rem; }
+  .head { display:flex; align-items:center; gap:.7rem; }
+  .mark { width:34px; height:34px; border-radius:9px; background:linear-gradient(140deg,var(--accent),#8a6a2f); display:flex; align-items:center; justify-content:center; font-weight:800; color:#1b1407; }
+  .head h1 { font-size:1.05rem; font-weight:600; }
+  .head small { display:block; font-size:.7rem; color:var(--dim); font-weight:400; }
+  .status { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:.9rem 1rem; font-size:.82rem; color:var(--dim); }
+  .status.ok { color:var(--ok); border-color:#1c3a2c; }
+  .status.err { color:var(--err); border-color:#3a1c1c; }
+  .status.warn { color:var(--accent); border-color:#3a2f1c; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:.6rem; }
+  .card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:.9rem .8rem; text-decoration:none; color:var(--text); transition:border-color .15s,background .15s,transform .08s; cursor:pointer; }
+  .card:hover { border-color:#2c3542; background:var(--panel2); }
+  .card:active { transform:scale(.97); }
+  .card.disabled { opacity:.55; cursor:default; }
+  .card .name { font-size:.92rem; font-weight:700; word-break:break-all; color:var(--accent); }
+  .card .kind { font-size:.66rem; color:var(--dim); margin-top:4px; letter-spacing:.04em; }
+  .empty { text-align:center; color:var(--dim); font-size:.8rem; padding:1rem; }
+  .notes { font-size:.72rem; color:var(--dim); line-height:1.75; }
+  .notes code { background:var(--panel); border:1px solid var(--line); padding:1px 5px; border-radius:4px; color:#b8c2d1; }
+  .foot { text-align:center; font-size:.72rem; color:#5a6474; padding-top:.6rem; letter-spacing:.06em; border-top:1px solid var(--line); margin-top:.4rem; }
+  .foot strong { color:var(--accent); font-weight:700; }
+  .overlay { position:fixed; top:0; right:0; bottom:0; left:0; background:#000; display:none; flex-direction:column; z-index:99; }
+  .overlay-bar { background:#0f1218; border-bottom:1px solid #1f2530; padding:.6rem 1rem; display:flex; align-items:center; justify-content:space-between; font-size:.85rem; }
+  .overlay-bar .lbl { color:var(--accent); font-weight:600; }
+  .overlay-bar button { background:transparent; border:1px solid var(--err); color:var(--err); border-radius:8px; padding:.35rem .8rem; cursor:pointer; font-size:.8rem; }
+  .frame-wrap { position:relative; flex:1; display:flex; }
+  .frame-wrap iframe { flex:1; width:100%; border:0; background:#000; }
+  .frame-msg { position:absolute; inset:0; background:#07080b; color:var(--text); display:none; align-items:center; justify-content:center; text-align:center; padding:2rem; font-size:.9rem; line-height:1.9; }
+  .frame-msg strong { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="mark">S</div>
+    <div><h1>Shadow<small>محطة تهكير محلية</small></h1></div>
+  </div>
+  <div class="status ok" id="status">اضغط إصدارك — التهكير يبدأ تلقائياً داخل الصفحة.</div>
+  <div class="grid" id="grid">
+    <div class="card" data-path="505/" data-label="5.05" data-clickable="1"><div class="name">5.05</div><div class="kind">Shadow</div></div>
+<div class="card" data-path="672/" data-label="6.72" data-clickable="1"><div class="name">6.72</div><div class="kind">Shadow</div></div>
+<div class="card" data-path="672goldhen/" data-label="6.72" data-clickable="1"><div class="name">6.72</div><div class="kind">Shadow</div></div>
+<div class="card" data-path="900goldhen/" data-label="9.00" data-clickable="1"><div class="name">9.00</div><div class="kind">Shadow</div></div>
+<div class="card" data-path="900v3/" data-label="9.00" data-clickable="1"><div class="name">9.00</div><div class="kind">Shadow</div></div>
+<div class="card" data-path="g2all/" data-label="g2all" data-clickable="1"><div class="name">g2all</div><div class="kind">Shadow</div></div>
+<div class="card" data-path="restore/" data-label="restore" data-clickable="1"><div class="name">restore</div><div class="kind">Shadow</div></div>
+  </div>
+  <div class="notes">
+    الضغط على الإصدار يفتح صفحة الـ exploit داخل نافذة علوية — رابطك ثابت.<br>
+    الزر الداخلي "Jailbreak/Auto/Exploit" يُضغط تلقائياً بمجرد جاهزيته.<br>
+    زر "إيقاف" أعلى النافذة يخرجك ويرجع للقائمة.
+  </div>
+  <div class="foot">© <strong>Shadow</strong> — جميع الحقوق محفوظة</div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="overlay-bar">
+    <span class="lbl" id="overlayTitle">Shadow</span>
+    <button id="stopBtn">إيقاف</button>
+  </div>
+  <div class="frame-wrap">
+    <iframe id="frame" sandbox="allow-scripts allow-same-origin allow-forms" src="about:blank"></iframe>
+    <div class="frame-msg" id="frameMsg"></div>
+  </div>
+</div>
+
+<script>
+const BRAND = "Shadow";
+const overlay = document.getElementById('overlay');
+const frame = document.getElementById('frame');
+const frameMsg = document.getElementById('frameMsg');
+const overlayTitle = document.getElementById('overlayTitle');
+const statusEl = document.getElementById('status');
+let autoTimer = null;
+let autoAttempts = 0;
+let currentPath = '';
+
+function setStatus(msg, cls) {
+  statusEl.className = 'status' + (cls ? ' ' + cls : '');
+  statusEl.textContent = msg;
+}
+
+function detectFw() {
+  const m = navigator.userAgent.match(/PlayStation 4\/(\d+\.\d+)/);
+  return m ? m[1] : null;
+}
+
+const isPS4 = !!detectFw();
+
+const RE_CLICK = /jailbreak|exploit|auto|lapse|psfree|goldhen|inject|run|start/i;
+const RE_SKIP  = /close|back|menu|home|about|credits|github|discord|twitter|x\.com|t\.co|facebook|youtube|instagram|tiktok|donate|stop|cancel|support/i;
+
+function showFrameMsg(html) {
+  frameMsg.innerHTML = html;
+  frameMsg.style.display = 'flex';
+}
+function hideFrameMsg() {
+  frameMsg.style.display = 'none';
+}
+
+function findClickable(doc) {
+  try {
+    const els = doc.querySelectorAll('button, a, input[type="button"], input[type="submit"], [role="button"], [onclick]');
+    const view = doc.defaultView || window;
+    for (const el of els) {
+      const style = view.getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden' || el.disabled) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 4 || rect.height < 4) continue;
+      const href = el.getAttribute('href') || '';
+      if (el.target === '_blank') continue;
+      if (/^(https?:)?\/\//i.test(href)) continue;
+      if (/^(twitter|x)\.com/i.test(href)) continue;
+      const txt = ((el.textContent || el.value || el.getAttribute('aria-label') || '') + '').trim();
+      if (!txt || txt.length > 80) continue;
+      if (RE_SKIP.test(txt)) continue;
+      if (RE_CLICK.test(txt)) return el;
+    }
+  } catch (e) {}
+  return null;
+}
+
+function tryAutoClick() {
+  try {
+    const doc = frame.contentDocument || frame.contentWindow.document;
+    if (!doc || !doc.body) return false;
+    const el = findClickable(doc);
+    if (el) {
+      const label = (el.textContent || el.value || '').trim();
+      console.log('[auto] click:', label);
+      el.click();
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+frame.addEventListener('load', () => {
+  let cross = false;
+  try {
+    const loc = frame.contentWindow.location.href;
+    if (loc && !loc.startsWith(location.origin)) cross = true;
+  } catch (e) { cross = true; }
+  if (cross) {
+    frame.src = 'about:blank';
+    showFrameMsg('<div><strong>' + BRAND + '</strong><br><br>الصفحة حاولت الانتقال إلى موقع خارجي (مثل تويتر).<br>التهكير يعمل فقط داخل متصفح PS4 — أنت الآن على متصفح هاتف.</div>');
+    setStatus(BRAND + ' — الصفحة غير متوافقة مع الهاتف. جرّبها على PS4.', 'err');
+    return;
+  }
+  hideFrameMsg();
+  if (!isPS4) return;
+  autoAttempts = 0;
+  if (autoTimer) clearInterval(autoTimer);
+  autoTimer = setInterval(() => {
+    autoAttempts++;
+    if (autoAttempts > 25) { clearInterval(autoTimer); autoTimer = null; return; }
+    tryAutoClick();
+  }, 700);
+});
+
+function openFw(path, label) {
+  currentPath = path;
+  hideFrameMsg();
+  overlayTitle.textContent = BRAND + ' · ' + label;
+  frame.src = '/' + path.replace(/^\/+/, '');
+  overlay.style.display = 'flex';
+}
+
+document.getElementById('stopBtn').addEventListener('click', () => {
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  frame.src = 'about:blank';
+  hideFrameMsg();
+  overlay.style.display = 'none';
+  setStatus(BRAND + ' — تم الإيقاف. اختر إصداراً آخر إذا أردت.', 'ok');
+});
+
+document.querySelectorAll('[data-clickable="1"]').forEach(card => {
+  card.addEventListener('click', () => {
+    openFw(card.dataset.path, card.dataset.label);
+  });
+});
+
+const detected = detectFw();
+if (detected) {
+  const cards = [...document.querySelectorAll('[data-clickable="1"]')];
+  const match = cards.find(c => c.dataset.label === detected);
+  if (match) {
+    setStatus(BRAND + ' — PS4 · ' + detected + ' · بدء تلقائي…', 'ok');
+    setTimeout(() => match.click(), 2500);
+  } else {
+    setStatus(BRAND + ' — PS4 · ' + detected + ' · اختر الإصدار المطابق.', 'ok');
+  }
+} else {
+  setStatus(BRAND + ' — أنت على هاتف. هذه معاينة فقط؛ التهكير يعمل على PS4.', 'warn');
+}
+</script>
+</body>
+</html>
